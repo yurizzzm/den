@@ -1,0 +1,180 @@
+:root { color-scheme: light dark; }
+body { margin: 0; }
+
+#dentmark-preview {
+  --dm-canvas: light-dark(#fff, #101b2a);
+  --dm-ink: light-dark(#142743, #edf4ff);
+  --dm-muted: light-dark(#52647c, #b0c2da);
+  --dm-edge: light-dark(#dce6ef, #34465d);
+  --dm-soft: light-dark(#f4f8fc, #19283b);
+  --dm-blue: light-dark(#174de9, #a1b8ff);
+  --dm-cta: light-dark(#194be3, #345fdc);
+  --dm-good: light-dark(#087652, #78ddb4);
+  --dm-warn: light-dark(#8b560d, #f4c47e);
+  --dm-hero: light-dark(#e6f4f9, #203b51);
+  --dm-gap: 18px;
+  --dm-hero-photo: url("assets/hero.webp");
+  --dm-products-photo: url("assets/products.webp");
+  box-sizing: border-box;
+  background: var(--dm-canvas);
+  color: var(--dm-ink);
+  font: 400 14px/1.5 "Inter", system-ui, sans-serif;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#dentmark-preview *, #dentmark-preview *::before, #dentmark-preview *::after { box-sizing: inherit; }
+#dentmark-preview [hidden] { display: none !important; }
+#dentmark-preview h1, #dentmark-preview h2, #dentmark-preview h3, #dentmark-preview p { margin: 0; }
+#dentmark-preview button, #dentmark-preview input, #dentmark-preview select { font: inherit; }
+#dentmark-preview button {
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+#dentmark-preview button:focus-visible, #dentmark-preview input:focus-visible, #dentmark-preview select:focus-visible {
+  outline: 2px solid var(--dm-blue);
+  outline-offset: 3px;
+}
+#dentmark-preview button[disabled] { cursor: default; opacity: .55; }
+#dentmark-preview svg, #dentmark-preview i { width: 17px; height: 17px; flex: 0 0 auto; }
+#dentmark-preview .dm-header, #dentmark-preview .dm-bar, #dentmark-preview .dm-footer {
+  padding-inline: clamp(16px, 3.5vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#dentmark-preview .dm-header { min-height: 74px; padding-block: 12px; }
+#dentmark-preview .dm-brand { display: inline-flex; gap: 8px; align-items: center; font-size: 24px; font-weight: 770; letter-spacing: -.065em; white-space: nowrap; }
+#dentmark-preview .dm-brand > span:last-child > span { color: var(--dm-blue); }
+#dentmark-preview .dm-logo { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; color: #fff; background: var(--dm-cta); }
+#dentmark-preview .dm-logo svg { width: 23px; height: 23px; stroke-width: 3; }
+#dentmark-preview .dm-search {
+  display: flex; align-items: center; gap: 10px; padding: 4px 5px 4px 12px; width: min(100%, 470px);
+  border: 1px solid var(--dm-edge); background: var(--dm-soft); border-radius: 10px; color: var(--dm-muted);
+}
+#dentmark-preview .dm-search input { flex: 1; width: 0; color: var(--dm-ink); background: transparent; border: 0; min-height: 34px; padding: 0; }
+#dentmark-preview .dm-search input::placeholder { color: var(--dm-muted); }
+#dentmark-preview .dm-search button { padding: 7px 12px; border-radius: 7px; color: var(--dm-blue); font-weight: 650; background: var(--dm-canvas); }
+#dentmark-preview .dm-cart-button { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--dm-edge); border-radius: 9px; flex-shrink: 0; font-weight: 650; }
+#dentmark-preview .dm-cart-button:hover { border-color: var(--dm-blue); }
+#dentmark-preview .dm-count { font-size: 11px; color: #fff; background: var(--dm-cta); border-radius: 6px; min-width: 19px; text-align: center; padding: 1px 3px; font-variant-numeric: tabular-nums; }
+#dentmark-preview .dm-bar { border-block: 1px solid var(--dm-edge); background: var(--dm-soft); min-height: 42px; }
+#dentmark-preview .dm-nav { display: flex; align-items: stretch; gap: 20px; align-self: stretch; }
+#dentmark-preview .dm-nav button { font-size: 13px; font-weight: 650; color: var(--dm-muted); border-bottom: 2px solid transparent; padding-block: 8px; white-space: nowrap; }
+#dentmark-preview .dm-nav button[aria-current="page"] { color: var(--dm-blue); border-color: var(--dm-blue); }
+#dentmark-preview .dm-demo { display: inline-flex; align-items: center; gap: 6px; color: var(--dm-muted); font-size: 12px; text-align: right; }
+#dentmark-preview .dm-demo svg { width: 14px; height: 14px; }
+#dentmark-preview .dm-main { padding: 24px clamp(16px, 3.5vw, 36px) 34px; display: grid; gap: 25px; }
+#dentmark-preview .dm-hero {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 282px;
+  border-radius: 17px; overflow: hidden; isolation: isolate; background: var(--dm-hero);
+}
+#dentmark-preview .dm-hero-copy { align-self: center; padding: 29px clamp(22px, 3.7vw, 42px); display: grid; gap: 16px; justify-items: start; }
+#dentmark-preview .dm-hero h1 { font-size: clamp(30px, 4.55vw, 51px); letter-spacing: -.064em; line-height: 1.055; font-weight: 760; }
+#dentmark-preview .dm-hero h1 span { display: block; color: var(--dm-blue); }
+#dentmark-preview .dm-hero p { max-width: 34ch; color: var(--dm-muted); }
+#dentmark-preview .dm-hero-image { background: #d6ecf6 var(--dm-hero-photo) center 52% / cover no-repeat; min-width: 0; }
+#dentmark-preview .dm-primary, #dentmark-preview .dm-secondary, #dentmark-preview .dm-light {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: fit-content;
+  min-height: 38px; padding: 7px 12px; border-radius: 9px; font-weight: 650; text-align: center;
+}
+#dentmark-preview .dm-primary { background: var(--dm-cta); color: #fff; border: 1px solid transparent; }
+#dentmark-preview .dm-primary:hover { filter: brightness(.93); }
+#dentmark-preview .dm-secondary { border: 1px solid var(--dm-edge); background: var(--dm-canvas); color: var(--dm-ink); }
+#dentmark-preview .dm-secondary:hover { color: var(--dm-blue); border-color: var(--dm-blue); }
+#dentmark-preview .dm-light { color: var(--dm-blue); background: var(--dm-soft); }
+#dentmark-preview .dm-link { display: inline-flex; align-items: center; gap: 6px; color: var(--dm-blue); font-weight: 650; text-align: left; }
+#dentmark-preview .dm-link:hover { text-decoration: underline; }
+#dentmark-preview .dm-section { display: grid; gap: 12px; min-width: 0; }
+#dentmark-preview .dm-section-heading, #dentmark-preview .dm-line, #dentmark-preview .dm-summary-line {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+#dentmark-preview .dm-section-heading h2, #dentmark-preview .dm-box h2 { font-size: 20px; letter-spacing: -.035em; font-weight: 740; }
+#dentmark-preview .dm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--dm-gap); }
+#dentmark-preview .dm-category {
+  text-align: left; display: flex; gap: 9px; align-items: center; min-height: 52px;
+  padding: 8px 9px; border: 1px solid var(--dm-edge); border-radius: 11px; font-size: 12px; font-weight: 680;
+}
+#dentmark-preview .dm-category:hover, #dentmark-preview .dm-chip[aria-pressed="true"] { background: var(--dm-soft); border-color: var(--dm-blue); color: var(--dm-blue); }
+#dentmark-preview .dm-category-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; color: var(--dm-blue); background: var(--dm-soft); }
+#dentmark-preview .dm-product {
+  scroll-margin-top: 20px; display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid var(--dm-edge);
+  background: var(--dm-canvas); border-radius: 13px; overflow: hidden;
+}
+#dentmark-preview .dm-photo { background-image: var(--dm-products-photo); background-size: 200% 200%; background-repeat: no-repeat; background-color: #e9eef4; aspect-ratio: 1.57; }
+#dentmark-preview button.dm-photo { width: 100%; }
+#dentmark-preview .dm-photo-0 { background-position: 0 0; }
+#dentmark-preview .dm-photo-1 { background-position: 100% 0; }
+#dentmark-preview .dm-photo-2 { background-position: 0 100%; }
+#dentmark-preview .dm-photo-3 { background-position: 100% 100%; }
+#dentmark-preview .dm-product-info { display: grid; align-content: start; gap: 6px; padding: 12px; }
+#dentmark-preview .dm-product h3 { font-size: 15px; font-weight: 710; line-height: 1.33; }
+#dentmark-preview .dm-product h3 button { text-align: left; }
+#dentmark-preview .dm-product h3 button:hover { color: var(--dm-blue); }
+#dentmark-preview .dm-product .dm-link { font-size: 12px; }
+#dentmark-preview .dm-meta { color: var(--dm-muted); font-size: 12px; }
+#dentmark-preview .dm-muted { color: var(--dm-muted); }
+#dentmark-preview .dm-money { font-variant-numeric: tabular-nums; font-weight: 730; white-space: nowrap; }
+#dentmark-preview .dm-stock { color: var(--dm-good); font-weight: 670; }
+#dentmark-preview .dm-stale { color: var(--dm-warn); }
+#dentmark-preview .dm-title { font-size: clamp(27px, 4.25vw, 41px); line-height: 1.12; letter-spacing: -.052em; font-weight: 760; }
+#dentmark-preview .dm-crumb { display: inline-flex; justify-content: flex-start; gap: 7px; width: fit-content; }
+#dentmark-preview .dm-chips, #dentmark-preview .dm-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#dentmark-preview .dm-chip { padding: 6px 10px; border: 1px solid var(--dm-edge); border-radius: 8px; font-size: 13px; }
+#dentmark-preview .dm-filter { justify-content: space-between; }
+#dentmark-preview .dm-field { display: grid; gap: 5px; font-size: 13px; color: var(--dm-muted); }
+#dentmark-preview .dm-field input, #dentmark-preview .dm-field select {
+  color: var(--dm-ink); background: var(--dm-canvas); padding: 8px 10px;
+  min-width: 0; min-height: 38px; width: 100%; border: 1px solid var(--dm-edge); border-radius: 8px;
+}
+#dentmark-preview .dm-detail { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 1.2fr); align-items: start; gap: var(--dm-gap); }
+#dentmark-preview .dm-detail .dm-photo { border-radius: 13px; }
+#dentmark-preview .dm-compare { display: grid; gap: 1px; border: 1px solid var(--dm-edge); border-radius: 12px; overflow: hidden; background: var(--dm-edge); }
+#dentmark-preview .dm-offer {
+  display: grid; grid-template-columns: 1.12fr .86fr 1.1fr 1fr; gap: 13px; align-items: center;
+  min-width: 0; padding: 12px 14px; background: var(--dm-canvas);
+}
+#dentmark-preview .dm-offer-head { background: var(--dm-soft); color: var(--dm-muted); font-size: 12px; font-weight: 650; }
+#dentmark-preview .dm-offer .dm-meta { display: block; }
+#dentmark-preview .dm-offer > :last-child { justify-self: end; }
+#dentmark-preview .dm-cart-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; gap: var(--dm-gap); }
+#dentmark-preview .dm-box { border: 1px solid var(--dm-edge); border-radius: 12px; padding: 15px; display: grid; gap: 12px; }
+#dentmark-preview .dm-summary { background: var(--dm-soft); }
+#dentmark-preview .dm-stack { display: grid; gap: 12px; }
+#dentmark-preview .dm-line + .dm-line { padding-top: 11px; border-top: 1px solid var(--dm-edge); }
+#dentmark-preview .dm-quantity { display: inline-flex; align-items: center; gap: 9px; }
+#dentmark-preview .dm-quantity button { background: var(--dm-soft); border-radius: 7px; min-width: 33px; min-height: 33px; border: 1px solid var(--dm-edge); }
+#dentmark-preview .dm-footer { padding-block: 14px; border-top: 1px solid var(--dm-edge); color: var(--dm-muted); font-size: 12px; }
+#dentmark-preview .dm-footer strong { color: var(--dm-ink); font-size: 15px; letter-spacing: -.04em; }
+#dentmark-preview .dm-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+@media (max-width: 730px) {
+  #dentmark-preview .dm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #dentmark-preview .dm-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  #dentmark-preview .dm-search { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  #dentmark-preview .dm-hero { min-height: 234px; grid-template-columns: 1.12fr 1fr; }
+  #dentmark-preview .dm-offer { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  #dentmark-preview .dm-offer-head { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
+  #dentmark-preview .dm-offer > :nth-child(2) { text-align: right; }
+}
+@media (max-width: 495px) {
+  #dentmark-preview .dm-main { padding-block: 16px 24px; gap: 19px; }
+  #dentmark-preview .dm-hero, #dentmark-preview .dm-detail, #dentmark-preview .dm-cart-layout { grid-template-columns: minmax(0, 1fr); }
+  #dentmark-preview .dm-hero-copy { padding: 22px; gap: 12px; }
+  #dentmark-preview .dm-hero-image { min-height: 158px; background-position: center 57%; }
+  #dentmark-preview .dm-detail .dm-photo { max-height: 196px; width: min(100%, 308px); }
+  #dentmark-preview .dm-grid { gap: min(12px, var(--dm-gap)); }
+  #dentmark-preview .dm-category { gap: 6px; }
+  #dentmark-preview .dm-offer { padding: 9px; column-gap: 8px; }
+  #dentmark-preview .dm-offer .dm-light { padding-inline: 7px; }
+  #dentmark-preview .dm-product-info { padding: 9px; }
+}
+@media (pointer: coarse) {
+  #dentmark-preview .dm-primary, #dentmark-preview .dm-secondary, #dentmark-preview .dm-light,
+  #dentmark-preview .dm-cart-button, #dentmark-preview .dm-chip, #dentmark-preview .dm-quantity button,
+  #dentmark-preview .dm-link, #dentmark-preview .dm-search button { min-height: 44px; }
+  #dentmark-preview input, #dentmark-preview select, #dentmark-preview .dm-field input, #dentmark-preview .dm-field select { font-size: 16px; }
+}
